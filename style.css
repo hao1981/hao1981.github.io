@@ -69,6 +69,11 @@ footer { margin-top:56px; padding:22px 0 40px; border-top:1px solid var(--line);
 .filter { width:100%; padding:11px 14px; margin-top:8px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--soft); border-radius:8px; }
 .filter:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 .bio-head { display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+.bibbox { margin:12px 0 6px; padding:14px 16px 10px; border:1px solid var(--line); border-radius:8px; }
+.bibbox pre { margin:0; font:13.5px/1.5 ui-monospace,Consolas,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; tab-size:2; }
+.bibbox p { margin:8px 0 0; display:flex; gap:22px; font-size:15px; font-weight:600; align-items:baseline; }
+.bibbox button { font:inherit; color:var(--accent); background:none; border:0; padding:4px 0; cursor:pointer; }
+.bibbox button:hover { text-decoration:underline; }
 .bio-head button { flex:none; font:inherit; font-size:15px; font-weight:600; color:var(--accent); background:none; border:0; padding:4px 0; cursor:pointer; }
 .bio-head button:hover { text-decoration:underline; }
 .people { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:0 28px; list-style:none; margin:0 0 34px; padding:0; }
@@ -88,7 +93,7 @@ footer { margin-top:56px; padding:22px 0 40px; border-top:1px solid var(--line);
 /* Phones and tablets: more room around links, so they are easy to tap. */
 @media (pointer:coarse) {
   nav .wrap { gap:0 22px; padding-top:6px; padding-bottom:6px; }
-  nav a, .links a, .bio-head button { padding-top:9px; padding-bottom:9px; }
+  nav a, .links a, .bio-head button, .bibbox button, .bibbox a { padding-top:9px; padding-bottom:9px; }
   .gallery figcaption { line-height:2.2; }
   .links { gap:0 22px; }
 }
