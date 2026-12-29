@@ -1,0 +1,94 @@
+:root { --bg:#fff; --text:#1b1d20; --soft:#5c6269; --line:#e2e5e8; --accent:#0b5cad; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#131518; --text:#e9ebed; --soft:#a3aab1; --line:#2c3136; --accent:#82b8f0; }
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover, a:focus-visible { text-decoration:underline; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+nav { border-bottom:1px solid var(--line); font-size:15px; }
+nav .wrap { display:flex; flex-wrap:wrap; gap:6px 22px; padding-top:14px; padding-bottom:14px; }
+nav .full { margin-left:auto; font-weight:600; }
+h1 { font-size:60px; font-weight:750; line-height:1; letter-spacing:-.04em; margin:0 0 16px; }
+h2 { font-size:24px; letter-spacing:-.01em; margin:0 0 18px; }
+h3 { font-size:18px; margin:0 0 12px; }
+.columns { display:grid; gap:32px 48px; }
+@media (min-width:860px) {
+  /* Lines up the rows of both lists, so the columns end at the same height. */
+  .columns { grid-template-columns:1fr 1fr; row-gap:0; }
+  .columns > div { display:grid; grid-row:span 24; grid-template-rows:subgrid; align-content:start; }
+  .columns .list { display:grid; grid-row:span 23; grid-template-rows:subgrid; }
+}
+section { padding:40px 0 0; }
+p { margin:0 0 14px; max-width:760px; }
+
+/* Homepage photo. The whole image always shows. On phones the text sits below it. */
+.hero { padding-top:20px; }
+.hero img { display:block; width:100%; height:auto; border-radius:14px; }
+.hero-text { padding-top:26px; }
+.intro { padding-top:12px; }
+@media (min-width:760px) {
+  .hero { position:relative; container-type:inline-size; padding-top:0; margin-top:24px; }
+  /* The photo is bright, so the text on it stays dark in dark mode too. */
+  .hero-text { --text:#14171a; --soft:#3f464d; --accent:#084b90; color:var(--text);
+    position:absolute; top:0; left:0; width:64%; padding:6cqw 0 0 5cqw; }
+  .hero h1 { font-size:10.5cqw; margin-bottom:2.2cqw; }
+  .hero .lead { font-size:clamp(18px,2.75cqw,29px); margin-bottom:2.4cqw; }
+  .hero .roles { font-size:clamp(14px,1.75cqw,18px); margin:0; }
+  .intro { padding-top:32px; }
+}
+
+.roles { color:var(--soft); margin-bottom:20px; }
+.links { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; font-weight:600; }
+.list { list-style:none; margin:0; padding:0; }
+.list li { padding:14px 0; border-top:1px solid var(--line); }
+.list b, .paper { font-weight:600; }
+.meta { display:block; color:var(--soft); font-size:15px; }
+.row { display:grid; grid-template-columns:100px 1fr; gap:16px; }
+.row > :first-child { color:var(--soft); }
+.cards { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-bottom:24px; }
+.cards > div { border-top:3px solid var(--accent); padding-top:12px; }
+.cards h3 { font-size:20px; line-height:1.3; margin:2px 0 8px; }
+.cards p { font-size:16px; line-height:1.5; margin:0; }
+.tag { color:var(--soft); font-size:14px; }
+.lead { font-size:22px; font-weight:500; line-height:1.3; letter-spacing:-.015em; text-wrap:balance; margin-bottom:16px; }
+.more { margin:14px 0 0; }
+.more + p { margin-top:14px; }
+footer { margin-top:56px; padding:22px 0 40px; border-top:1px solid var(--line); color:var(--soft); font-size:15px; }
+@media (max-width:600px) {
+  nav .full { margin-left:0; }
+  .cards { grid-template-columns:1fr; }
+  .row { grid-template-columns:64px 1fr; }
+}
+
+/* Subpages: publications.html and bio.html */
+.sub h1 { font-size:52px; margin:48px 0 14px; }
+.sub section { padding-top:32px; }
+.filter { width:100%; padding:11px 14px; margin-top:8px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--soft); border-radius:8px; }
+.filter:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.bio-head { display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+.bio-head button { flex:none; font:inherit; font-size:15px; font-weight:600; color:var(--accent); background:none; border:0; padding:4px 0; cursor:pointer; }
+.bio-head button:hover { text-decoration:underline; }
+.people { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:0 28px; list-style:none; margin:0 0 34px; padding:0; }
+.people li { padding:12px 0 14px; border-top:1px solid var(--line); }
+.people b { display:block; font-weight:600; line-height:1.4; }
+.now { display:block; font-size:16px; line-height:1.4; margin:2px 0; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:26px 20px; margin-bottom:34px; }
+.gallery figure { margin:0; }
+.gallery img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:10px; }
+.gallery figcaption { margin-top:10px; font-size:15px; line-height:1.7; }
+.gallery figcaption span { color:var(--soft); font-size:13px; white-space:nowrap; }
+@media (max-width:600px) { .sub h1 { font-size:42px; margin-top:32px; } .gallery { grid-template-columns:1fr 1fr; gap:22px 14px; } }
+.sub > section, .sub > p { max-width:820px; }
+.sub > .photos, .sub > .wide { max-width:none; }
+.sub .filter { max-width:820px; display:block; }
+
+/* Phones and tablets: more room around links, so they are easy to tap. */
+@media (pointer:coarse) {
+  nav .wrap { gap:0 22px; padding-top:6px; padding-bottom:6px; }
+  nav a, .links a, .bio-head button { padding-top:9px; padding-bottom:9px; }
+  .gallery figcaption { line-height:2.2; }
+  .links { gap:0 22px; }
+}
